@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Pedro Almeida | Engenharia Elétrica, Robótica & Sistemas Autônomos</title>
+    <meta name="description" content="Portfólio de João Pedro Almeida — Especialista em Engenharia Elétrica, Robótica, Automação, Sistemas Embarcados e Modelagem 3D.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        deep: '#0A0E17',
+                        surface: '#111827',
+                        cyanTech: '#06B6D4',
+                        amberTech: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base e Scrollbar */
+        body {
+            background-color: #0A0E17;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0E17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+
+        /* Fundo Blueprint Grid + Brilho Radial no Hero */
+        .blueprint-bg {
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.14) 0%, rgba(10, 14, 23, 0) 65%);
+        }
+
+        /* Cards com borda sutil */
+        .tech-card {
+            background-color: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 12px 32px -10px rgba(6, 182, 212, 0.12);
+        }
+
+        /* Animação Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animação do Modal */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Toast de notificação */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Estilos limpos para Impressão / PDF */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                color: #111827 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .tech-card {
+                background-color: #FFFFFF !important;
+                border: 1px solid #D1D5DB !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                color: #111827 !important;
+            }
+            .blueprint-bg, .hero-glow {
+                background: none !important;
+            }
+            h1, h2, h3, h4, p, span, li {
+                color: #111827 !important;
+            }
+            .text-cyan-400, .text-cyanTech {
+                color: #0891B2 !important;
+            }
+            .text-amber-400, .text-amberTech {
+                color: #B45309 !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyanTech/30 selection:text-cyan-200">
+
+    <!-- ==================== 1. NAVBAR FIXA ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Nome com indicador de disponibilidade -->
+                <a href="#sobre" class="flex items-center gap-3 group">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="font-bold text-white tracking-tight text-base sm:text-lg group-hover:text-cyanTech transition-colors">
+                        João Pedro Almeida
+                    </span>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                    <a href="#sobre" class="hover:text-cyanTech transition-colors">Sobre</a>
+                    <a href="#competencias" class="hover:text-cyanTech transition-colors">Competências</a>
+                    <a href="#projetos" class="hover:text-cyanTech transition-colors">Projetos</a>
+                    <a href="#experiencia" class="hover:text-cyanTech transition-colors">Experiência</a>
+                    <a href="#idiomas" class="hover:text-cyanTech transition-colors">Idiomas</a>
+                    <a href="#contato" class="hover:text-cyanTech transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão Imprimir PDF + Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface border border-white/10 hover:border-cyanTech/50 text-xs font-mono font-medium text-gray-200 hover:text-cyanTech transition-all cursor-pointer" title="Baixar ou Imprimir Portfólio em PDF">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Imprimir PDF</span>
+                    </button>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 focus:outline-none" aria-label="Abrir menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/10 px-4 pt-2 pb-4 space-y-1">
+            <a href="#sobre" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-cyanTech hover:bg-white/5">Sobre</a>
+            <a href="#competencias" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-cyanTech hover:bg-white/5">Competências</a>
+            <a href="#projetos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-cyanTech hover:bg-white/5">Projetos</a>
+            <a href="#experiencia" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-cyanTech hover:bg-white/5">Experiência</a>
+            <a href="#idiomas" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-cyanTech hover:bg-white/5">Idiomas</a>
+            <a href="#contato" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-cyanTech hover:bg-white/5">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="sobre" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 blueprint-bg overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanTech/10 border border-cyanTech/25 text-cyanTech font-mono text-xs sm:text-sm mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyanTech"></span>
+                        Pesquisador & Desenvolvedor
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
+                        João Pedro Almeida
+                    </h1>
+
+                    <!-- Subtítulo -->
+                    <p class="text-xl sm:text-2xl font-medium text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-200 to-amber-300 mb-6">
+                        Engenharia Elétrica, Robótica, Sistemas Autônomos & Modelagem 3D
+                    </p>
+
+                    <!-- Descrição -->
+                    <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-3xl mb-10">
+                        Domínio completo do ciclo de desenvolvimento — da concepção mecânica e projeto elétrico/eletrônico até a programação de alto e baixo nível, simulação e validação prática. Resolvo problemas complexos ponta a ponta, com entrega rápida, autonomia técnica e foco total em resultado.
+                    </p>
+
+                    <!-- Botões CTA -->
+                    <div class="flex flex-wrap items-center gap-4 mb-14 no-print">
+                        <a href="#projetos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyanTech hover:bg-cyan-400 text-deep font-semibold text-sm sm:text-base transition-all shadow-lg shadow-cyanTech/20">
+                            Explorar Projetos
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </a>
+                        <a href="#contato" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-surface hover:bg-gray-800 border border-white/10 hover:border-white/25 text-white font-semibold text-sm sm:text-base transition-all">
+                            Entrar em Contato
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Barra de Destaques Rápidos (3 Cards Compactos) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                    <div class="tech-card rounded-xl p-5 flex items-start gap-4">
+                        <div class="p-2.5 rounded-lg bg-cyanTech/10 text-cyanTech shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-mono text-sm font-semibold text-white">End-to-End</div>
+                            <div class="text-xs text-gray-400 mt-1">Mecânica, Eletrônica & Software</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-card rounded-xl p-5 flex items-start gap-4">
+                        <div class="p-2.5 rounded-lg bg-cyanTech/10 text-cyanTech shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-mono text-sm font-semibold text-white">ROS 2 • C++ • Python</div>
+                            <div class="text-xs text-gray-400 mt-1">Controle & Simulação Gazebo</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-card rounded-xl p-5 flex items-start gap-4">
+                        <div class="p-2.5 rounded-lg bg-amberTech/10 text-amberTech shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-mono text-sm font-semibold text-white">Patente Depositada</div>
+                            <div class="text-xs text-gray-400 mt-1">Pesquisa & Inovação Aplicada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. O QUE EU DOMINO E ENTREGO ==================== -->
+        <section id="competencias" class="py-20 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTech">Especialidades Técnicas</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">O que eu domino e entrego</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Card 1: Robótica e Sistemas Autônomos -->
+                    <div class="tech-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyanTech/10 border border-cyanTech/20 flex items-center justify-center text-cyanTech mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Robótica e Sistemas Autônomos</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Desenvolvimento de arquiteturas de controle, cinemática, integração de sensores e prototipagem para robôs quadrúpedes, robôs escaladores/híbridos, plataformas móveis com rodas, braços robóticos, veículos subaquáticos (AUV/ROV) e drones/sistemas aéreos.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/5">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">Cinemática</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">AUV / ROV</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">Quadrúpedes</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">Sensores</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Programação e Simulação -->
+                    <div class="tech-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyanTech/10 border border-cyanTech/20 flex items-center justify-center text-cyanTech mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Programação e Simulação</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Domínio avançado de Python e C++, ROS 2, simulação física e virtual (Gazebo), visão computacional, processamento de sinais e controle de atuadores e sistemas embarcados (Raspberry Pi, Arduino, ESP8266 e controladores dedicados).
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/5">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">Python & C++</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">ROS 2</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">Gazebo</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-[11px]">Embarcados</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Elétrica, Eletrônica e Modelagem 3D -->
+                    <div class="tech-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amberTech/10 border border-amberTech/20 flex items-center justify-center text-amberTech mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Elétrica, Eletrônica e Modelagem 3D</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Projeto de circuitos, integração elétrica e eletrônica, alimentação/baterias e modelagem CAD 3D paramétrica e orgânica para prototipagem e manufatura (Fusion, Onshape, Shapr3D, OpenSCAD e impressão 3D), além de design gráfico e materiais técnicos.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/5">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-amber-300 font-mono text-[11px]">CAD 3D</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-amber-300 font-mono text-[11px]">Circuitos</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-amber-300 font-mono text-[11px]">Impressão 3D</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-amber-300 font-mono text-[11px]">Fusion / Onshape</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PROJETOS EM DESTAQUE ==================== -->
+        <section id="projetos" class="py-20 border-t border-white/5 bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-cyanTech">Portfólio Técnico</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Projetos em Destaque</h2>
+                    </div>
+
+                    <!-- Filtros Interativos -->
+                    <div class="flex flex-wrap gap-2 no-print" id="project-filters">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-cyanTech text-deep cursor-pointer">
+                            Todos
+                        </button>
+                        <button data-filter="Robótica & Controle" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-surface border border-white/10 text-gray-300 hover:border-cyanTech/50 hover:text-white cursor-pointer">
+                            Robótica & Controle
+                        </button>
+                        <button data-filter="Visão Computacional" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-surface border border-white/10 text-gray-300 hover:border-cyanTech/50 hover:text-white cursor-pointer">
+                            Visão Computacional
+                        </button>
+                        <button data-filter="Sistemas Subaquáticos" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-surface border border-white/10 text-gray-300 hover:border-cyanTech/50 hover:text-white cursor-pointer">
+                            Sistemas Subaquáticos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid 2x2 de Projetos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+
+                    <!-- PROJETO 1: Caramel -->
+                    <article class="project-card tech-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group reveal" data-category="Robótica & Controle" data-project-id="caramel">
+                        <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-gray-900 border-b border-white/5">
+                            <img src="image_0edae9.png" alt="Robô Quadrúpede Autônomo Caramel" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x450/111827/06B6D4?text=Robo+Quadrupede+Caramel'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-transparent to-transparent opacity-70"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-deep/85 backdrop-blur-md border border-white/10 font-mono text-[11px] text-cyanTech">
+                                Robótica & Controle
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-cyanTech transition-colors mb-2.5">
+                                    Robô Quadrúpede Autônomo Caramel — Controle e CAD
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed line-clamp-3">
+                                    Redesign mecânico completo, modelagem CAD 3D, fabricação em impressão 3D e desenvolvimento de arquitetura de controle para o robô quadrúpede Caramel. Integração de atuadores Dynamixel, sensores (LiDAR e câmera) e geração de marchas via CPG no ROS 2 e Gazebo.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between gap-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">ROS 2</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">C++</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">Gazebo</span>
+                                </div>
+                                <span class="text-xs font-mono text-cyanTech shrink-0 group-hover:translate-x-1 transition-transform no-print">Ver detalhes →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJETO 2: Detecção de Corrosão -->
+                    <article class="project-card tech-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group reveal" data-category="Visão Computacional" data-project-id="corrosao">
+                        <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-gray-900 border-b border-white/5">
+                            <img src="a.png" alt="Detecção de Corrosão em Tubulações com Visão Computacional" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x450/111827/06B6D4?text=Visao+Computacional+YOLOv8'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-transparent to-transparent opacity-70"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-deep/85 backdrop-blur-md border border-white/10 font-mono text-[11px] text-cyanTech">
+                                Visão Computacional
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-cyanTech transition-colors mb-2.5">
+                                    Detecção de Corrosão em Tubulações com Visão Computacional
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed line-clamp-3">
+                                    Desenvolvimento e treinamento de pipeline de visão computacional em Python (YOLOv8) para identificação automatizada de defeitos de corrosão superficial em tubulações industriais, incluindo preparação de dados e integração com inspeção técnica.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between gap-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">YOLOv8</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">OpenCV</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">IA</span>
+                                </div>
+                                <span class="text-xs font-mono text-cyanTech shrink-0 group-hover:translate-x-1 transition-transform no-print">Ver detalhes →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJETO 3: Driver ROS 2 AUV -->
+                    <article class="project-card tech-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group reveal" data-category="Sistemas Subaquáticos" data-project-id="auv">
+                        <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-gray-900 border-b border-white/5">
+                            <img src="f.jpg" alt="Driver ROS 2 para Sensor de Pressão em Submarino Autônomo AUV" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x450/111827/06B6D4?text=Submarino+Autonomo+AUV'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-transparent to-transparent opacity-70"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-deep/85 backdrop-blur-md border border-white/10 font-mono text-[11px] text-cyanTech">
+                                Sistemas Subaquáticos
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-cyanTech transition-colors mb-2.5">
+                                    Driver ROS 2 para Sensor de Pressão em Submarino Autônomo (AUV)
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed line-clamp-3">
+                                    Desenvolvimento e validação de driver de software em ROS 2 para sensor de pressão subaquático Digiquartz 8000 aplicado a AUVs, em colaboração com o Instituto Brasileiro de Robótica (BIR), para estimativa de profundidade e integração embarcada.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between gap-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">ROS 2</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">C++</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">AUV</span>
+                                </div>
+                                <span class="text-xs font-mono text-cyanTech shrink-0 group-hover:translate-x-1 transition-transform no-print">Ver detalhes →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJETO 4: Softclimber -->
+                    <article class="project-card tech-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group reveal" data-category="Robótica & Controle" data-project-id="softclimber">
+                        <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-gray-900 border-b border-white/5">
+                            <img src="sc.png" alt="Softclimber — Robô Híbrido Escalador de Tubulações" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x450/111827/06B6D4?text=Softclimber+Robo+Escalador'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-transparent to-transparent opacity-70"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-deep/85 backdrop-blur-md border border-white/10 font-mono text-[11px] text-cyanTech">
+                                Robótica & Controle
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-deep/85 backdrop-blur-md border border-amberTech/40 font-mono text-[11px] text-amberTech font-semibold">
+                                Patente Depositada • CBA
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-cyanTech transition-colors mb-2.5">
+                                    Softclimber — Robô Híbrido Escalador de Tubulações
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed line-clamp-3">
+                                    Desenvolvimento, modelagem e prototipagem de um robô híbrido acionado por tendões voltado para escalada e inspeção em tubulações, com patente depositada e apresentação no CBA. Geometria segmentada (TPE/ABS) e máquinas de estados em Python.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between gap-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">ROS 2</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono text-[11px]">CAD 3D</span>
+                                    <span class="px-2 py-0.5 rounded bg-amberTech/10 text-amber-300 font-mono text-[11px]">Patente</span>
+                                </div>
+                                <span class="text-xs font-mono text-cyanTech shrink-0 group-hover:translate-x-1 transition-transform no-print">Ver detalhes →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. HISTÓRICO PROFISSIONAL ==================== -->
+        <section id="experiencia" class="py-20 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTech">Trajetória</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Histórico Profissional</h2>
+                </div>
+
+                <!-- Timeline Executiva -->
+                <div class="relative border-l border-cyanTech/30 ml-3 sm:ml-4 pl-7 sm:pl-10 space-y-10 reveal">
+                    <div class="relative">
+                        <!-- Ponto da Timeline -->
+                        <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-deep border-2 border-cyanTech">
+                            <span class="h-1.5 w-1.5 rounded-full bg-cyanTech"></span>
+                        </span>
+
+                        <div class="tech-card rounded-2xl p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Pesquisador e Desenvolvedor em Robótica e Sistemas Autônomos</h3>
+                                    <p class="text-cyanTech font-medium text-sm sm:text-base mt-1">
+                                        Centro de Competências em Robótica e Sistemas Autônomos — SENAI CIMATEC
+                                    </p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-cyanTech/10 border border-cyanTech/20 font-mono text-xs text-cyan-300 shrink-0 self-start sm:self-center">
+                                    Julho 2023 – Atual
+                                </span>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                                Atuação ampla em pesquisa, desenvolvimento e prototipagem de sistemas robóticos e autônomos de alta complexidade, incluindo robôs quadrúpedes, robôs híbridos/escaladores, plataformas com rodas, braços robóticos e veículos subaquáticos (AUV/ROV). Desenvolvimento de software e malhas de controle em Python e C++ com ROS 2, simulações completas em ambiente virtual, integração de sensores e atuadores, projeto elétrico/eletrônico e modelagem CAD 3D de componentes e estruturas para prototipagem e fabricação.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. IDIOMAS ==================== -->
+        <section id="idiomas" class="py-20 border-t border-white/5 bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTech">Comunicação Global</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Idiomas</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <!-- Português -->
+                    <div class="tech-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">Português</h3>
+                            <span class="font-mono text-xs text-cyanTech">100%</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">Nativo ou bilíngue</p>
+                        <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-cyanTech to-cyan-300 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Inglês -->
+                    <div class="tech-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">Inglês</h3>
+                            <span class="font-mono text-xs text-cyanTech">100%</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">Nativo ou bilíngue</p>
+                        <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-cyanTech to-cyan-300 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Alemão -->
+                    <div class="tech-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">Alemão</h3>
+                            <span class="font-mono text-xs text-amberTech">30%</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">Básico</p>
+                        <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-amberTech to-amber-300 h-2 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. CONTATO ==================== -->
+        <section id="contato" class="py-20 border-t border-white/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+                <span class="font-mono text-xs uppercase tracking-widest text-cyanTech">Vamos Conversar</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Pronto para o próximo desafio técnico?</h2>
+                <p class="text-base text-gray-400 max-w-2xl mx-auto mb-10">
+                    Disponível para projetos de engenharia, consultorias em robótica e sistemas autônomos, prototipagem 3D ou oportunidades em pesquisa e desenvolvimento.
+                </p>
+
+                <!-- Botões de Contato Rápido (Edite os links e o e-mail conforme necessário) -->
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/5571992905495?text=Ol%C3%A1%20Jo%C3%A3o%20Pedro%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-surface border border-white/10 hover:border-emerald-500/60 text-white hover:text-emerald-400 font-medium text-sm transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        WhatsApp
+                    </a>
+                    
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/joão-pedro-almeida-miranda-silva-7b1978250/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-surface border border-white/10 hover:border-cyanTech/50 text-white hover:text-cyanTech font-medium text-sm transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/AlmeidaJoaoPedro" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-surface border border-white/10 hover:border-cyanTech/50 text-white hover:text-cyanTech font-medium text-sm transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+
+                    <!-- E-mail com Botão de Copiar -->
+                    <div class="inline-flex items-center rounded-xl bg-surface border border-white/10 overflow-hidden">
+                        <a href="mailto:jpedro.amsilva@gmail.com" class="inline-flex items-center gap-2.5 px-5 py-3.5 text-white hover:text-cyanTech font-medium text-sm transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="email-text" class="font-mono text-xs sm:text-sm">jpedro.amsilva@gmail.com</span>
+                        </a>
+                        <button onclick="copyEmail()" class="px-4 py-3.5 bg-white/5 hover:bg-cyanTech/20 text-gray-300 hover:text-cyanTech border-l border-white/10 transition-colors cursor-pointer no-print" title="Copiar e-mail">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="border-t border-white/5 py-8 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="font-mono text-xs text-gray-500">
+                © 2026 João Pedro Almeida • Salvador, BA
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE DETALHES DO PROJETO ==================== -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm no-print" role="dialog" aria-modal="true">
+        <div class="modal-content relative w-full max-w-2xl bg-surface border border-white/15 rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+            <!-- Botão Fechar -->
+            <button id="close-modal-btn" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-deep/80 text-gray-300 hover:text-white hover:bg-deep border border-white/10 transition-colors cursor-pointer" aria-label="Fechar modal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Mídia do Modal -->
+            <div id="modal-media" class="w-full h-56 sm:h-72 bg-gray-900 border-b border-white/10 overflow-hidden shrink-0">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <!-- Conteúdo do Modal -->
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-cyanTech/10 border border-cyanTech/25 font-mono text-xs text-cyanTech mb-3"></span>
+                <h3 id="modal-title" class="text-2xl font-bold text-white mb-4"></h3>
+                <p id="modal-description" class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6"></p>
+
+                <div class="pt-4 border-t border-white/10">
+                    <span class="block font-mono text-xs text-gray-400 uppercase tracking-wider mb-3">Tecnologias & Competências</span>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST DE NOTIFICAÇÃO ==================== -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-surface border border-cyanTech/40 text-white shadow-xl no-print">
+        <svg class="w-5 h-5 text-cyanTech" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span class="text-sm font-medium">E-mail copiado para a área de transferência!</span>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+    <script>
+        // Dados completos dos projetos para o Modal
+        const projectsData = {
+            caramel: {
+                title: "Robô Quadrúpede Autônomo Caramel — Controle e CAD",
+                category: "Robótica & Controle",
+                description: "Redesign mecânico completo, modelagem CAD 3D, fabricação em impressão 3D e desenvolvimento de arquitetura de controle para o robô quadrúpede Caramel. Integração de atuadores Dynamixel, sensores (LiDAR e câmera) e computador embarcado, com programação em Python e C++ no ROS 2, geração de marchas via Gerador de Padrões Centrais (CPG) e validação em simulação física no Gazebo.",
+                tags: ["Modelação 3D", "Python", "C++", "ROS 2", "Gazebo", "CPG", "Dynamixel"],
+                image: "image_0edae9.png",
+                fallback: "https://placehold.co/800x450/111827/06B6D4?text=Robo+Quadrupede+Caramel"
+            },
+            corrosao: {
+                title: "Detecção de Corrosão em Tubulações com Visão Computacional",
+                category: "Visão Computacional",
+                description: "Desenvolvimento e treinamento de pipeline de visão computacional em Python (YOLOv8) para identificação automatizada de defeitos de corrosão superficial em tubulações industriais, incluindo preparação e geração de dados de treino, avaliação de desempenho e integração com fluxo de inspeção técnica.",
+                tags: ["Inteligência Artificial", "Python", "OpenCV", "YOLOv8"],
+                image: "a.png",
+                fallback: "https://placehold.co/800x450/111827/06B6D4?text=Visao+Computacional+YOLOv8"
+            },
+            auv: {
+                title: "Driver ROS 2 para Sensor de Pressão em Submarino Autônomo (AUV)",
+                category: "Sistemas Subaquáticos",
+                description: "Desenvolvimento e validação de driver de software em ROS 2 para sensor de pressão subaquático Digiquartz 8000 aplicado a veículos subaquáticos autônomos (AUVs), em colaboração com o Instituto Brasileiro de Robótica (BIR). Inclui aquisição de dados, publicação estruturada em tópicos ROS, tratamento e validação em ambiente robótico embarcado para estimativa de profundidade e integração de sistemas autônomos.",
+                tags: ["Python", "ROS 2", "C++", "AUV", "Digiquartz 8000"],
+                image: "f.jpg",
+                fallback: "https://placehold.co/800x450/111827/06B6D4?text=Submarino+Autonomo+AUV"
+            },
+            softclimber: {
+                title: "Softclimber — Robô Híbrido Escalador de Tubulações",
+                category: "Robótica & Controle • Patente Depositada (CBA)",
+                description: "Desenvolvimento, modelagem e prototipagem de um robô híbrido acionado por tendões voltado para escalada e inspeção em tubulações, com patente depositada e apresentação no CBA. Abrange modelagem CAD 3D de geometria segmentada (TPE e ABS), fabricação e montagem de peças, integração de atuadores e sistemas elétricos/eletrônicos, implementação de máquinas de estados de locomoção em Python, simulações, modelagem cinemática e validação experimental.",
+                tags: ["ROS 2", "Python", "C++", "Modelação 3D", "Patente Depositada"],
+                image: "sc.png",
+                fallback: "https://placehold.co/800x450/111827/06B6D4?text=Softclimber+Robo+Escalador"
+            }
+        };
+
+        // 1. Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Filtros Interativos de Projetos
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Atualiza estilo ativo dos botões
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-cyanTech', 'text-deep');
+                    b.classList.add('bg-surface', 'border', 'border-white/10', 'text-gray-300');
+                });
+                btn.classList.remove('bg-surface', 'border', 'border-white/10', 'text-gray-300');
+                btn.classList.add('bg-cyanTech', 'text-deep');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (filterValue === 'all' || cardCategory === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Modal de Detalhes do Projeto
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalMedia = document.getElementById('modal-media');
+        const modalCategory = document.getElementById('modal-category');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const modalTags = document.getElementById('modal-tags');
+
+        function openModal(projectId) {
+            const data = projectsData[projectId];
+            if (!data) return;
+
+            modalCategory.textContent = data.category;
+            modalTitle.textContent = data.title;
+            modalDescription.textContent = data.description;
+
+            modalMedia.innerHTML = `<img src="${data.image}" alt="${data.title}" class="w-full h-full object-cover object-center" onerror="this.src='${data.fallback}'">`;
+
+            // Renderiza tags
+            modalTags.innerHTML = data.tags.map(tag => 
+                `<span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-cyan-300 font-mono text-xs">${tag}</span>`
+            ).join('');
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => {
+                openModal(card.getAttribute('data-project-id'));
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+
+        // 4. Copiar E-mail com fallback seguro (execCommand) + Toast
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Erro ao copiar e-mail:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 5. Animação de Scroll Reveal com IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
